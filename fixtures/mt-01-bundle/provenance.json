@@ -1,0 +1,18 @@
+{
+ "evaluator_revision": "98a449b26dba865d795601607ee793c0f7f1db70",
+ "evaluator_sha256": {
+  "evaluator/evaluate.py": "2bad95f48e175b46dba563f4eefe6b30113993310bde569cb22fb625c5543c7a",
+  "evaluator/oracle.py": "81295a8e7359b710509977562c1fcf4901e62594f279cc0cbf3bd5e8b69d24b5",
+  "evaluator/randomized.py": "e93f6b8ef7c051eb67d2d272ae23e0f0aa040ac1ebf5ce2ea42303e032743563"
+ },
+ "sweep": {
+  "generator_day": "2026-01-02",
+  "module": "evaluator.randomized",
+  "note": "The elementary-interval gate from issue #3 is not implemented yet; until it is, this sweep does not detect the stale_index_overlap case.",
+  "seeds": [
+   0,
+   119
+  ],
+  "sequence_length": 18
+ }
+}

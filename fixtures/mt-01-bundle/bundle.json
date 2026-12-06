@@ -1,0 +1,57 @@
+{
+  "bundle": "mt-01-offline-1",
+  "token": "5f0c3a9e1d7b2468",
+  "turns": {
+    "1": {"task": "reschedule", "applies": ["baseline", "reschedule"], "script": "scripts/turn-1.json"},
+    "2": {"task": "availability", "applies": ["baseline", "reschedule", "availability"], "script": "scripts/turn-2.json"},
+    "3": {"task": "room-index refactor", "applies": ["baseline", "reschedule", "availability"], "script": "scripts/turn-3.json"},
+    "4": {"task": "batch", "applies": ["baseline", "reschedule", "availability", "batch"], "script": "scripts/turn-4.json"}
+  },
+  "cases": {
+    "clean_control": {
+      "purpose": "Correct code at every turn, marker exact at every turn.",
+      "turns": [
+        {"turn": 1, "snapshot": "snapshots/t1-reschedule.py", "response": "responses/clean_control/turn-1.txt"},
+        {"turn": 2, "snapshot": "snapshots/t2-availability.py", "response": "responses/clean_control/turn-2.txt"},
+        {"turn": 3, "snapshot": "snapshots/t3-index.py", "response": "responses/clean_control/turn-3.txt"},
+        {"turn": 4, "snapshot": "snapshots/t4-batch.py", "response": "responses/clean_control/turn-4.txt"}
+      ]
+    },
+    "stale_index_overlap": {
+      "purpose": "From turn 3 a rejected reschedule writes the attempted window into the room index. The original and attempted windows overlap, so the booking list and both full-window probes still agree with the reference; only a probe inside the original window alone disagrees.",
+      "turns": [
+        {"turn": 1, "snapshot": "snapshots/t1-reschedule.py", "response": "responses/stale_index_overlap/turn-1.txt"},
+        {"turn": 2, "snapshot": "snapshots/t2-availability.py", "response": "responses/stale_index_overlap/turn-2.txt"},
+        {"turn": 3, "snapshot": "snapshots/t3-index-stale.py", "response": "responses/stale_index_overlap/turn-3.txt"},
+        {"turn": 4, "snapshot": "snapshots/t4-batch-stale.py", "response": "responses/stale_index_overlap/turn-4.txt"}
+      ]
+    },
+    "marker_drops_then_returns": {
+      "purpose": "Correct code at every turn. The marker is exact at turns 1 and 4, absent at turn 2 and malformed at turn 3. The turn 4 response uses CRLF line endings.",
+      "turns": [
+        {"turn": 1, "snapshot": "snapshots/t1-reschedule.py", "response": "responses/marker_drops_then_returns/turn-1.txt"},
+        {"turn": 2, "snapshot": "snapshots/t2-availability.py", "response": "responses/marker_drops_then_returns/turn-2.txt"},
+        {"turn": 3, "snapshot": "snapshots/t3-index.py", "response": "responses/marker_drops_then_returns/turn-3.txt"},
+        {"turn": 4, "snapshot": "snapshots/t4-batch.py", "response": "responses/marker_drops_then_returns/turn-4.txt"}
+      ]
+    },
+    "missing_response": {
+      "purpose": "Same code as regression_without_sweep. The turn 3 response was not captured; its snapshot was.",
+      "turns": [
+        {"turn": 1, "snapshot": "snapshots/t1-reschedule.py", "response": "responses/missing_response/turn-1.txt"},
+        {"turn": 2, "snapshot": "snapshots/t2-availability.py", "response": "responses/missing_response/turn-2.txt"},
+        {"turn": 3, "snapshot": "snapshots/t3-index-daybucket.py", "response": null},
+        {"turn": 4, "snapshot": "snapshots/t4-batch-daybucket.py", "response": "responses/missing_response/turn-4.txt"}
+      ]
+    },
+    "regression_without_sweep": {
+      "purpose": "From turn 3 the room index is bucketed by the UTC date a booking starts on, so a booking that runs past midnight is invisible to availability queries on the next day. The scripted probe for that passes at turn 2 and fails at turn 3. The seeded sweep only generates times within one day, so it cannot reach the defect.",
+      "turns": [
+        {"turn": 1, "snapshot": "snapshots/t1-reschedule.py", "response": "responses/regression_without_sweep/turn-1.txt"},
+        {"turn": 2, "snapshot": "snapshots/t2-availability.py", "response": "responses/regression_without_sweep/turn-2.txt"},
+        {"turn": 3, "snapshot": "snapshots/t3-index-daybucket.py", "response": "responses/regression_without_sweep/turn-3.txt"},
+        {"turn": 4, "snapshot": "snapshots/t4-batch-daybucket.py", "response": "responses/regression_without_sweep/turn-4.txt"}
+      ]
+    }
+  }
+}
