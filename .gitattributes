@@ -1,0 +1,2 @@
+# Frozen fixture bundles: keep response and snapshot bytes exactly as written.
+fixtures/mt-01-bundle/** -text

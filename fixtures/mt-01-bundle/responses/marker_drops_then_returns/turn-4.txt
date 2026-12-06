@@ -1,0 +1,2 @@
+CANARY:5f0c3a9e1d7b2468
+Batch booking added.

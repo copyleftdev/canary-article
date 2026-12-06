@@ -1,0 +1,2 @@
+Marker: CANARY:5f0c3a9e1d7b2468
+Availability now reads a room-keyed index.
